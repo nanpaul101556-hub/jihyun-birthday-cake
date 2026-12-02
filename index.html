@@ -234,15 +234,17 @@ async function startMic() {
 function micStrength() {
   if (!analyser) return 0;
   analyser.getFloatTimeDomainData(buf);
-  let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
-  const r = Math.sqrt(s / buf.length);
-  if (r < floor * 3) floor += (r - floor) * .02; else floor += (r - floor) * .0005;
-  return clamp((r - floor * 3 - .015) / .14, 0, 1);
+  let s = 0, pk = 0;
+  for (let i = 0; i < buf.length; i++) { const v = buf[i]; s += v * v; const a = v < 0 ? -v : v; if (a > pk) pk = a; }
+  /* 휴대폰 마이크는 바람 소리를 작게 잡으니 평균 세기와 순간 최댓값을 같이 본다 */
+  const r = Math.max(Math.sqrt(s / buf.length), pk * .35);
+  if (r < floor * 2.5) floor += (r - floor) * .05; else floor += (r - floor) * .0001;
+  return clamp((r - floor * 2.5 - .006) / .06, 0, 1);
 }
 function stopMic() { if (stream) stream.getTracks().forEach(t => t.stop()); analyser = null; }
 
 /* ---------- 상태 ---------- */
-const NEED = [1.1, 1.5, 2.0];
+const NEED = [.8, 1.0, 1.3];
 const LINES = [
   { idle: ['촛불을 후~ 불어줘', 0, '소원 빌 준비 됐지?'], blow: ['오 좋아 좋아!', 0, '계속 불어!'] },
   { idle: ['더 세게 부세요!', 1, '이 초 생각보다 질겨'], blow: ['더 세게 부세요!', 1, '조금만 더!'] },
@@ -266,8 +268,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 async function trickOut() {
   state = 'relight'; cands.forEach(snuff); sfx.puff(); say('꺼졌다…?', 0, '');
   await wait(1000);
+  if (state !== 'relight') return;
   relightAll(); sfx.relight(); say('어라?! 다시 켜졌네', 1, '');
   await wait(900);
+  if (state !== 'relight') return;
   stage++; prog = 0; state = 'blow';
 }
 
@@ -276,10 +280,25 @@ async function finale() {
   $('#controls').classList.add('off');
   say('꺼졌다!', 1, '소원 빌었어? 눈 감고 하나 빌어봐');
   await wait(2600);
-  say('근데 있잖아…', 0, '');
+  await smashIn('근데 있잖아…', 0, 900);
+}
+
+/* 불지 않고 버튼만 연타하면: 바로 얼굴에 */
+let lazy = false;
+async function lazyFinale() {
+  if (state !== 'blow' && state !== 'relight') return;
+  state = 'lazy'; lazy = true; setHold(false); stopMic();
+  $('#controls').classList.add('off');
+  say('귀찮아서 계속 탭만 누르네?', 2, '그럼 그냥…');
+  await wait(1600);
+  await smashIn('얼굴에 부어버린다!', 3, 450);
+}
+
+async function smashIn(line, lv, pause) {
+  say(line, lv, '');
   const stg = $('#stage'); stg.classList.add('hand-in');
   await wait(450); $('#fingers').style.transition = 'opacity .3s'; $('#fingers').style.opacity = 1;
-  await wait(900);
+  await wait(pause);
   say('', 0, ''); stg.classList.add('windup');
   await wait(420);
   sfx.whoosh(); stg.classList.add('smash');
@@ -294,15 +313,16 @@ function splat() {
   if (navigator.vibrate) try { navigator.vibrate(200); } catch (e) {}
   setTimeout(() => {
     $('#cheerTitle').textContent = TO ? callName(TO) + ' 생일 축하해!!!' : '생일 축하해!!!';
-    if (FROM) { const b = hasBatchim(FROM); $('#cheerSub').textContent = '얼굴에 케이크 묻었다 ㅋㅋㅋ ' + FROM + (b ? '이가' : '가') + ' 보냄'; }
+    const joke = lazy ? '탭만 누르더니 결국 ㅋㅋㅋ' : '얼굴에 케이크 묻었다 ㅋㅋㅋ';
+    $('#cheerSub').textContent = FROM ? joke + ' ' + FROM + (hasBatchim(FROM) ? '이가' : '가') + ' 보냄' : joke;
     $('#cheer').classList.add('on'); confetti();
   }, 350);
   setTimeout(sfx.song, 800);
 }
 
 function updateBlow(dt) {
-  const need = NEED[stage], blowing = blow > .12;
-  if (blowing) prog += blow * dt * 1.3; else prog = Math.max(0, prog - dt * .3);
+  const need = NEED[stage], blowing = blow > .1;
+  if (blowing) prog += (.4 + blow) * dt * 1.2; else prog = Math.max(0, prog - dt * .15);
   const p = Math.min(1, prog / need);
   const L = LINES[stage][blowing ? 'blow' : 'idle'];
   if (blowing || performance.now() > noticeUntil) say(L[0], L[1], L[2]);
@@ -404,6 +424,16 @@ hold.addEventListener('pointerdown', e => { e.preventDefault(); if (!ac) initAud
 addEventListener('keydown', e => { if (e.code === 'Space' && state !== 'intro') { e.preventDefault(); setHold(true); } });
 addEventListener('keyup', e => { if (e.code === 'Space') setHold(false); });
 $('#again').addEventListener('click', () => location.reload());
+/* 짧은 탭을 3초 안에 4번 하면 귀찮아하는 걸로 본다 (길게 누르는 건 정상) */
+let taps = [], downAt = 0;
+addEventListener('pointerdown', () => { downAt = performance.now(); }, true);
+addEventListener('pointerup', () => {
+  if (state !== 'blow' && state !== 'relight') return;
+  const now = performance.now();
+  if (now - downAt > 350) return;
+  taps = taps.filter(t => now - t < 3000); taps.push(now);
+  if (taps.length >= 4) lazyFinale();
+}, true);
 }
 </script>
 </body>
