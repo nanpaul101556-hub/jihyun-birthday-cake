@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>지현 생일 케이크</title>
+<meta property="og:title" content="지현아, 생일 케이크가 도착했어!">
+<meta property="og:description" content="경주가 보낸 케이크. 마이크에 대고 촛불을 후~ 불어줘">
+<meta name="description" content="경주가 보낸 케이크. 마이크에 대고 촛불을 후~ 불어줘">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d1233;--glow:#ffb54a;--berry:#e0245e;--cream:#fff7ee}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 75%,#3a2160 0%,var(--night) 55%,#0c0818 100%);color:#fff;font-family:'Jua',system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.warm{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 58%,rgba(255,181,74,.38) 0%,rgba(255,140,60,.12) 35%,transparent 65%);transition:opacity .4s}
+.app{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr}
+.top{min-height:150px;display:grid;place-content:center;gap:8px;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));position:relative;z-index:1}
+.msg{font-family:'Black Han Sans','Jua',sans-serif;font-size:clamp(30px,7vw,46px);line-height:1.1;word-break:keep-all;transition:color .2s}
+.msg.lv1{font-size:clamp(36px,9vw,60px);color:#ffd27a}
+.msg.lv2{font-size:clamp(42px,11vw,76px);color:#ff9a5a;animation:jit .12s infinite}
+.msg.lv3{font-size:clamp(46px,12.5vw,92px);color:#ff5c7a;animation:jit .07s infinite}
+.sub{font-size:clamp(16px,4vw,20px);color:#e8dcff;min-height:1.4em}
+@keyframes jit{0%{transform:translate(0,0)}25%{transform:translate(-3px,1px) rotate(-1.5deg)}50%{transform:translate(3px,-1px) rotate(1.5deg)}75%{transform:translate(-1px,-3px)}100%{transform:translate(2px,2px)}}
+.stage{position:relative;z-index:2;transform-origin:50% 68%;transition:transform .35s cubic-bezier(.3,.7,.4,1),opacity .1s}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage.windup{transform:translateY(5%) scale(.9) rotate(-3deg)}
+.stage.smash{transition:transform .26s cubic-bezier(.6,0,.9,.4);transform:translateY(-12%) scale(9)}
+.stage.gone{opacity:0}
+#hand{transform:translateY(220px);transition:transform .75s cubic-bezier(.2,.9,.25,1.1)}
+.hand-in #hand{transform:translateY(0)}
+.smoke{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.smoke.puff{animation:smoke 1.8s ease-out forwards}
+@keyframes smoke{0%{opacity:.85;transform:translateY(0) scaleX(1)}100%{opacity:0;transform:translateY(-34px) scaleX(1.8)}}
+.controls{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;justify-items:center;gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 22px) max(16px,env(safe-area-inset-left,0px));transition:opacity .3s}
+.controls.off{opacity:0;pointer-events:none}
+.btn{font:inherit;font-size:19px;color:#2a1240;background:linear-gradient(#ffe08a,#ffb54a);border:0;border-radius:999px;padding:14px 28px;min-height:52px;box-shadow:0 4px 0 #b86b16,0 10px 26px rgba(255,170,60,.35);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b86b16,0 6px 16px rgba(255,170,60,.3)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hold{font:inherit;font-size:16px;color:#f3eaff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;touch-action:none}
+.hold.on{background:rgba(255,181,74,.3);border-color:#ffd27a}
+.meter{width:min(320px,80vw);display:grid;gap:6px;font-size:14px;color:#cdbfe6;text-align:center}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#7fd3ff,#ffe066,#ff6b8b)}
+[hidden]{display:none!important}
+.splat{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0}
+.splat svg{width:100%;height:100%;display:block}
+.splat.on{opacity:1;animation:hit .28s cubic-bezier(.2,1.4,.4,1)}
+@keyframes hit{0%{transform:scale(.25)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+.drip{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.15)}
+.splat.on .drip{animation:drip 5s ease-in forwards}
+@keyframes drip{to{transform:scaleY(1)}}
+.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translate(0,0)}15%{transform:translate(-14px,8px)}30%{transform:translate(12px,-10px)}45%{transform:translate(-9px,-6px)}60%{transform:translate(8px,7px)}80%{transform:translate(-4px,3px)}}
+.cheer{position:fixed;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.cheer h1{font-family:'Black Han Sans','Jua',sans-serif;font-weight:400;font-size:clamp(46px,12vw,104px);line-height:1.05;color:var(--berry);word-break:keep-all;text-shadow:0 4px 0 #fff,0 0 22px #fff,0 0 40px #fff;opacity:0;transform:scale(.3) rotate(-8deg)}
+.cheer p{font-size:clamp(18px,4.6vw,24px);color:#7a2445;text-shadow:0 0 10px #fff,0 0 4px #fff;opacity:0}
+.cheer .btn{pointer-events:auto;opacity:0;margin-top:8px}
+.cheer.on h1{animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+.cheer.on p{animation:fade .5s .5s forwards}
+.cheer.on .btn{animation:fade .5s 3s forwards}
+@keyframes pop{to{opacity:1;transform:scale(1) rotate(-3deg)}}
+@keyframes fade{to{opacity:1}}
+#confetti{position:fixed;inset:0;z-index:6;pointer-events:none;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.msg.lv2,.msg.lv3{animation:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<div class="warm" id="warm"></div>
+<main class="app">
+  <header class="top">
+    <div class="msg" id="msg">생일 케이크 도착!</div>
+    <div class="sub" id="sub">버튼을 누르고 마이크에 대고 후~ 불어서 촛불을 꺼줘</div>
+  </header>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" aria-label="촛불이 켜진 생일 케이크">
+      <defs>
+        <radialGradient id="glowG"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb54a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="tierA" x1="0" x2="1"><stop offset="0" stop-color="#ffc6d6"/><stop offset=".55" stop-color="#ff9fbd"/><stop offset="1" stop-color="#e9779c"/></linearGradient>
+        <linearGradient id="tierB" x1="0" x2="1"><stop offset="0" stop-color="#9a5a3a"/><stop offset=".55" stop-color="#7a4630"/><stop offset="1" stop-color="#5c3322"/></linearGradient>
+        <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#f6c9a4"/><stop offset="1" stop-color="#d99a72"/></linearGradient>
+        <pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="7" fill="#fff" opacity=".6"/></pattern>
+      </defs>
+      <ellipse cx="200" cy="358" rx="190" ry="30" fill="#000" opacity=".35"/>
+      <!-- hand: arm behind the plate -->
+      <g id="hand">
+        <rect x="168" y="352" width="74" height="170" rx="30" fill="url(#skin)"/>
+        <rect x="158" y="420" width="94" height="100" rx="14" fill="#3b6fd8"/>
+        <rect x="156" y="414" width="98" height="20" rx="9" fill="#2c56b0"/>
+        <ellipse cx="205" cy="360" rx="70" ry="22" fill="url(#skin)"/>
+      </g>
+      <ellipse cx="200" cy="342" rx="170" ry="28" fill="#d9cfe8"/>
+      <ellipse cx="200" cy="338" rx="156" ry="22" fill="#f7f3fb"/>
+      <!-- bottom tier -->
+      <rect x="70" y="240" width="260" height="92" fill="url(#tierA)"/>
+      <ellipse cx="200" cy="332" rx="130" ry="20" fill="url(#tierA)"/>
+      <g id="dots"></g>
+      <g id="pipe"></g>
+      <ellipse cx="200" cy="240" rx="132" ry="21" fill="var(--cream)"/>
+      <g id="dripsA" fill="var(--cream)"></g>
+      <!-- top tier -->
+      <rect x="115" y="172" width="170" height="66" fill="url(#tierB)"/>
+      <ellipse cx="200" cy="238" rx="85" ry="14" fill="url(#tierB)"/>
+      <ellipse cx="200" cy="172" rx="86" ry="15" fill="#ff8fb1"/>
+      <g id="dripsB" fill="#ff8fb1"></g>
+      <g id="candles"></g>
+      <g id="berries"></g>
+      <!-- fingers over the plate rim -->
+      <g id="fingers" class="fingers"></g>
+    </svg>
+  </div>
+  <div class="controls" id="controls">
+    <button class="btn" id="start" type="button">마이크 켜고 촛불 불기</button>
+    <div class="meter" id="meter" hidden><div class="bar"><i id="level"></i></div><span>바람 세기</span></div>
+    <button class="hold" id="hold" type="button" hidden>마이크가 안 되면 여기를 꾹 누르기</button>
+  </div>
+</main>
+<div class="splat" id="splat"></div>
+<canvas id="confetti"></canvas>
+<div class="cheer" id="cheer">
+  <h1 id="cheerTitle">생일 축하해!!!</h1>
+  <p id="cheerSub">얼굴에 케이크 묻었다 ㅋㅋㅋ</p>
+  <button class="btn" id="again" type="button">한 번 더 맞기</button>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let seed = 7;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+/* ---------- 이름 (?to=이름&from=이름) ---------- */
+const params = new URLSearchParams(location.search);
+const clean = v => (v || '').replace(/[<>&"']/g, '').trim().slice(0, 12);
+const TO = clean(params.get('to') ?? '지현'), FROM = clean(params.get('from') ?? '경주');
+const hasBatchim = n => { const c = n.charCodeAt(n.length - 1); return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 !== 0 : null; };
+const callName = n => { const b = hasBatchim(n); return b === null ? n + ',' : n + (b ? '아' : '야'); };
+if (TO) { $('#msg').textContent = TO + '의 생일 케이크 도착!'; document.title = TO + ' 생일 케이크'; }
+
+/* ---------- 케이크 그리기 ---------- */
+function frontY(x, cx, cy, rx, ry) { const t = (x - cx) / rx; return cy + ry * Math.sqrt(Math.max(0, 1 - t * t)); }
+function drips(cx, cy, rx, ry, n, minL, maxL) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = cx - rx + 8 + (i + rnd() * .6) * (2 * rx - 16) / n, w = 10 + rnd() * 9, l = minL + rnd() * (maxL - minL);
+    const y = frontY(x, cx, cy, rx, ry) - 4;
+    s += `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${l}" rx="${w / 2}"/>`;
+  }
+  return s;
+}
+$('#dripsA').innerHTML = drips(200, 240, 130, 21, 13, 14, 42);
+$('#dripsB').innerHTML = drips(200, 172, 84, 15, 9, 10, 30);
+const dotC = ['#fff', '#ffe066', '#7fd3ff', '#b9f18a'];
+$('#dots').innerHTML = Array.from({ length: 34 }, (_, i) => {
+  const x = 84 + rnd() * 232, y = 278 + rnd() * 40 + (Math.abs(x - 200) < 100 ? 6 : 0);
+  return `<circle cx="${x}" cy="${y}" r="${2.5 + rnd() * 2}" fill="${dotC[i % 4]}" opacity=".9"/>`;
+}).join('');
+$('#pipe').innerHTML = Array.from({ length: 22 }, (_, i) => {
+  const x = 74 + i * 12; return `<circle cx="${x}" cy="${frontY(x, 200, 330, 130, 20) - 1}" r="8" fill="var(--cream)"/>`;
+}).join('');
+$('#berries').innerHTML = [[132, 192], [268, 192], [200, 200]].map(([x, y]) =>
+  `<g transform="translate(${x},${y})"><path d="M0,14 C-13,6 -12,-8 0,-6 C12,-8 13,6 0,14Z" fill="#e8233f"/><path d="M-6,-7 L0,-2 L6,-7 L0,-10Z" fill="#3fae4a"/><circle cx="-3" cy="2" r="1" fill="#ffe08a"/><circle cx="3" cy="5" r="1" fill="#ffe08a"/><circle cx="0" cy="-1" r="1" fill="#ffe08a"/></g>`).join('');
+$('#fingers').innerHTML = [146, 174, 202, 230].map((x, i) =>
+  `<g transform="translate(${x},${352 - (i === 1 || i === 2 ? 2 : 0)})"><rect x="0" y="-16" width="24" height="34" rx="12" fill="url(#skin)"/><ellipse cx="12" cy="-8" rx="6.5" ry="5" fill="#ffe3d0" opacity=".85"/></g>`).join('')
+  + `<g transform="translate(262,350) rotate(-28)"><rect x="0" y="-12" width="22" height="36" rx="11" fill="url(#skin)"/><ellipse cx="11" cy="-4" rx="6" ry="5" fill="#ffe3d0" opacity=".85"/></g>`;
+$('#fingers').style.opacity = 0;
+
+const CANDLE_COL = ['#7fd3ff', '#ffe066', '#b9f18a', '#ff9ec4', '#c9a8ff'];
+const POS = [[172, 166], [228, 166], [145, 176], [255, 176], [200, 180]];
+const FLAME = 'M0,0 C-10,-6 -9,-24 0,-42 C9,-24 10,-6 0,0Z', CORE = 'M0,-2 C-5,-6 -4,-16 0,-24 C4,-16 5,-6 0,-2Z';
+const order = [3, 0, 4, 1, 2];
+const cands = POS.map(([x, y], i) => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('transform', `translate(${x},${y})`);
+  g.innerHTML = `<circle class="gl" cx="0" cy="-72" r="40" fill="url(#glowG)"/>
+    <rect x="-6.5" y="-52" width="13" height="52" rx="3" fill="${CANDLE_COL[i]}"/><rect x="-6.5" y="-52" width="13" height="52" rx="3" fill="url(#stripes)"/>
+    <line x1="0" y1="-52" x2="0" y2="-58" stroke="#3a2a20" stroke-width="2" stroke-linecap="round"/>
+    <path class="smoke" d="M0,-58 C-6,-68 6,-78 0,-88 C-6,-98 6,-108 0,-118" stroke="#d9d0e8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="fl"><path d="${FLAME}" fill="#ff9d2e"/><path d="${CORE}" fill="#fff4b0"/></g>`;
+  $('#candles').appendChild(g);
+  return { fl: g.querySelector('.fl'), gl: g.querySelector('.gl'), smoke: g.querySelector('.smoke'), k: 1, target: 1, out: false, order: order[i], dir: i % 2 ? 1 : -1 };
+});
+
+/* ---------- 소리 (Web Audio로 직접 합성) ---------- */
+let ac = null, NB = null;
+function initAudio() {
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    NB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  } catch (e) { ac = null; }
+}
+function noise(dur, type, f0, f1, vol) {
+  if (!ac) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = NB; f.type = type; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  s.connect(f).connect(g).connect(ac.destination); s.start(t); s.stop(t + dur);
+}
+function tone(freq, t, dur, type, vol, f1) {
+  if (!ac) return; const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .05);
+}
+const sfx = {
+  puff: () => noise(.5, 'bandpass', 900, 250, .3),
+  relight: () => { noise(.15, 'highpass', 2000, 7000, .2); if (ac) tone(300, ac.currentTime, .22, 'sine', .15, 1100); },
+  whoosh: () => noise(.4, 'bandpass', 250, 3000, .45),
+  splat: () => { noise(.4, 'lowpass', 3000, 150, 1); if (ac) tone(130, ac.currentTime, .35, 'sine', .7, 40); },
+  song() {
+    if (!ac) return;
+    const N = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+    const seq = 'G4 .75,G4 .25,A4 1,G4 1,C5 1,B4 2,G4 .75,G4 .25,A4 1,G4 1,D5 1,C5 2,G4 .75,G4 .25,G5 1,E5 1,C5 1,B4 1,A4 2,F5 .75,F5 .25,E5 1,C5 1,D5 1,C5 3';
+    let t = ac.currentTime + .1; const beat = .34;
+    seq.split(',').forEach(n => { const [k, l] = n.split(' '); const d = beat * +l;
+      tone(N[k], t, d * .95, 'triangle', .14); tone(N[k] / 2, t, d * .95, 'sine', .05); t += d; });
+  }
+};
+
+/* ---------- 마이크 ---------- */
+let analyser = null, buf = null, stream = null, floor = .01;
+async function startMic() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const src = ac.createMediaStreamSource(stream);
+    analyser = ac.createAnalyser(); analyser.fftSize = 1024; src.connect(analyser);
+    buf = new Float32Array(analyser.fftSize);
+    return true;
+  } catch (e) { return false; }
+}
+function micStrength() {
+  if (!analyser) return 0;
+  analyser.getFloatTimeDomainData(buf);
+  let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+  const r = Math.sqrt(s / buf.length);
+  if (r < floor * 3) floor += (r - floor) * .02; else floor += (r - floor) * .0005;
+  return clamp((r - floor * 3 - .015) / .14, 0, 1);
+}
+function stopMic() { if (stream) stream.getTracks().forEach(t => t.stop()); analyser = null; }
+
+/* ---------- 상태 ---------- */
+const NEED = [1.1, 1.5, 2.0];
+const LINES = [
+  { idle: ['촛불을 후~ 불어줘', 0, '소원 빌 준비 됐지?'], blow: ['오 좋아 좋아!', 0, '계속 불어!'] },
+  { idle: ['더 세게 부세요!', 1, '이 초 생각보다 질겨'], blow: ['더 세게 부세요!', 1, '조금만 더!'] },
+  { idle: ['더 세게요!!!', 2, '숨 끝까지 모아서!!'], blow: ['더!! 세게!!!', 3, '거의 다 왔어!!!'] }
+];
+let state = 'intro', stage = 0, prog = 0, blow = 0, holding = false, holdV = 0, lastKey = '', noticeUntil = 0;
+function say(text, lv, sub) {
+  const key = text + lv + sub; if (key === lastKey) return; lastKey = key;
+  const m = $('#msg'); m.textContent = text; m.className = 'msg' + (lv ? ' lv' + lv : ''); $('#sub').textContent = sub;
+}
+function snuff(c) {
+  c.out = true; c.target = 0; c.k *= .4;
+  c.smoke.classList.remove('puff'); void c.smoke.getBBox(); c.smoke.classList.add('puff');
+}
+function relightAll() {
+  cands.forEach(c => { c.out = false; c.k = .2; c.target = 1.3; });
+  setTimeout(() => cands.forEach(c => { c.target = 1; }), 180);
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function trickOut() {
+  state = 'relight'; cands.forEach(snuff); sfx.puff(); say('꺼졌다…?', 0, '');
+  await wait(1000);
+  relightAll(); sfx.relight(); say('어라?! 다시 켜졌네', 1, '');
+  await wait(900);
+  stage++; prog = 0; state = 'blow';
+}
+
+async function finale() {
+  state = 'out'; stopMic(); sfx.puff();
+  $('#controls').classList.add('off');
+  say('꺼졌다!', 1, '소원 빌었어? 눈 감고 하나 빌어봐');
+  await wait(2600);
+  say('근데 있잖아…', 0, '');
+  const stg = $('#stage'); stg.classList.add('hand-in');
+  await wait(450); $('#fingers').style.transition = 'opacity .3s'; $('#fingers').style.opacity = 1;
+  await wait(900);
+  say('', 0, ''); stg.classList.add('windup');
+  await wait(420);
+  sfx.whoosh(); stg.classList.add('smash');
+  await wait(250);
+  splat();
+}
+
+function splat() {
+  $('#stage').classList.add('gone'); $('#warm').style.opacity = 0;
+  $('#splat').classList.add('on'); sfx.splat();
+  document.body.classList.add('shake');
+  if (navigator.vibrate) try { navigator.vibrate(200); } catch (e) {}
+  setTimeout(() => {
+    $('#cheerTitle').textContent = TO ? callName(TO) + ' 생일 축하해!!!' : '생일 축하해!!!';
+    if (FROM) { const b = hasBatchim(FROM); $('#cheerSub').textContent = '얼굴에 케이크 묻었다 ㅋㅋㅋ ' + FROM + (b ? '이가' : '가') + ' 보냄'; }
+    $('#cheer').classList.add('on'); confetti();
+  }, 350);
+  setTimeout(sfx.song, 800);
+}
+
+function updateBlow(dt) {
+  const need = NEED[stage], blowing = blow > .12;
+  if (blowing) prog += blow * dt * 1.3; else prog = Math.max(0, prog - dt * .3);
+  const p = Math.min(1, prog / need);
+  const L = LINES[stage][blowing ? 'blow' : 'idle'];
+  if (blowing || performance.now() > noticeUntil) say(L[0], L[1], L[2]);
+  if (stage < 2) {
+    cands.forEach(c => { c.target = 1 - p * .75; });
+    if (p >= 1) trickOut();
+    return;
+  }
+  cands.forEach(c => { if (!c.out) { if (p >= (c.order + 1) / cands.length) { snuff(c); sfx.puff(); } else c.target = 1 - p * .6; } });
+  if (cands.every(c => c.out)) finale();
+}
+
+function drawFlames(now, dt) {
+  const t = now / 1000; let sum = 0;
+  cands.forEach((c, i) => {
+    c.k += (c.target - c.k) * Math.min(1, dt * 9); sum += Math.max(0, c.k);
+    const k = Math.max(0, c.k), b = state === 'blow' ? blow : 0;
+    const flick = 1 + .07 * Math.sin(t * 13 + i * 2) + .04 * Math.sin(t * 27 + i);
+    const lean = Math.sin(t * 3 + i) * 4 + b * (22 + 12 * Math.sin(t * 9 + i * 1.7)) * c.dir;
+    c.fl.setAttribute('transform', `translate(0,-57) skewX(${lean.toFixed(2)}) scale(${(k * (1 + b * .2)).toFixed(3)},${(k * flick * (1 - b * .35)).toFixed(3)})`);
+    c.gl.setAttribute('opacity', (k * (.8 + .2 * Math.sin(t * 11 + i))).toFixed(3));
+  });
+  if (state !== 'splat') $('#warm').style.opacity = clamp(sum / cands.length, 0, 1).toFixed(3);
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  holdV += ((holding ? .75 + .25 * Math.sin(now / 90) : 0) - holdV) * Math.min(1, dt * 10);
+  const raw = Math.max(micStrength(), holdV);
+  blow += (raw - blow) * Math.min(1, dt * 12);
+  $('#level').style.transform = `scaleX(${blow.toFixed(3)})`;
+  if (state === 'blow') updateBlow(dt);
+  drawFlames(now, dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- 케이크 범벅 화면 ---------- */
+function blobPath(cx, cy, r, n) {
+  const p = Array.from({ length: n }, (_, i) => { const a = i / n * 6.2832, rr = r * (.78 + rnd() * .44); return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; });
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], f = v => v.toFixed(2);
+  const s = mid(p[n - 1], p[0]); let d = `M${f(s[0])},${f(s[1])}`;
+  for (let i = 0; i < n; i++) { const m = mid(p[i], p[(i + 1) % n]); d += `Q${f(p[i][0])},${f(p[i][1])} ${f(m[0])},${f(m[1])}`; }
+  return d + 'Z';
+}
+function buildSplat() {
+  seed = 11; let chunks = '', shade = '', cream = '', top = '';
+  for (let i = 0; i < 16; i++) {
+    const a = rnd() * 6.28, d = 26 + rnd() * 26, r = 4 + rnd() * 6;
+    chunks += `<path d="${blobPath(50 + Math.cos(a) * d, 50 + Math.sin(a) * d * 1.3, r, 7)}" fill="${['#ffb3c9', '#f08aac', '#8a4e34'][i % 3]}"/>`;
+  }
+  const blobs = [[50, 50, 40, 18], [50, 16, 24, 12], [50, 84, 24, 12], [28, 40, 20, 10], [72, 60, 20, 10], [31, 70, 18, 10], [69, 30, 18, 10]];
+  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28 + rnd(), d = 42 + rnd() * 14; blobs.push([50 + Math.cos(a) * d, 50 + Math.sin(a) * d, 3 + rnd() * 6, 8]); }
+  for (let i = 0; i < 26; i++) { const a = rnd() * 6.28, d = 50 + rnd() * 18; blobs.push([50 + Math.cos(a) * d, 50 + Math.sin(a) * d, .8 + rnd() * 1.6, 6]); }
+  blobs.forEach(([x, y, r, n]) => { const d = blobPath(x, y, r, n); shade += `<path d="${d}" transform="translate(.9,1.3)"/>`; cream += `<path d="${d}"/>`; });
+  for (let i = 0; i < 14; i++) { const x = 25 + rnd() * 50, y = 15 + rnd() * 70; top += `<ellipse cx="${x}" cy="${y}" rx="${2 + rnd() * 4}" ry="${1 + rnd() * 1.6}" fill="#fff" opacity=".9" transform="rotate(${-30 + rnd() * 60} ${x} ${y})"/>`; }
+  [[36, 20], [62, 16], [40, 82], [64, 86]].forEach(([x, y]) => { top += `<ellipse cx="${x}" cy="${y}" rx="${4 + rnd() * 4}" ry="${1.2 + rnd()}" fill="#ff4f81" opacity=".8" transform="rotate(${-40 + rnd() * 80} ${x} ${y})"/>`; });
+  const sc = ['#ff4f81', '#7fd3ff', '#ffd23f', '#8be07a', '#b48cff'];
+  for (let i = 0; i < 90; i++) { const a = rnd() * 6.28, d = rnd() * 46, x = 50 + Math.cos(a) * d, y = 50 + Math.sin(a) * d; if (Math.abs(y - 48) < 10) continue; top += `<rect x="${x}" y="${y}" width="2.2" height=".75" rx=".37" fill="${sc[i % 5]}" transform="rotate(${rnd() * 180} ${x} ${y})"/>`; }
+  [[36, 28, -20], [64, 72, 25]].forEach(([x, y, r]) => { top += `<g transform="translate(${x},${y}) rotate(${r}) scale(.5)"><path d="M0,14 C-13,6 -12,-8 0,-6 C12,-8 13,6 0,14Z" fill="#e8233f"/><path d="M-6,-7 L0,-2 L6,-7 L0,-10Z" fill="#3fae4a"/></g>`; });
+  [[62, 26, 35, '#7fd3ff'], [38, 70, -50, '#ff9ec4']].forEach(([x, y, r, c]) => { top += `<g transform="translate(${x},${y}) rotate(${r})"><rect x="-1.3" y="-9" width="2.6" height="11" rx=".6" fill="${c}"/><rect x="-1.3" y="-9" width="2.6" height="11" rx=".6" fill="url(#stripes2)"/><line x1="0" y1="-9" x2="0" y2="-10.6" stroke="#333" stroke-width=".5"/></g>`; });
+  let dr = '';
+  for (let i = 0; i < 9; i++) { const x = 30 + i * 5 + rnd() * 3, w = 2.4 + rnd() * 2.4, y = 70 + rnd() * 10, l = 14 + rnd() * 26; dr += `<g class="drip" style="animation-delay:${(rnd() * 1.2).toFixed(2)}s"><rect x="${x}" y="${y}" width="${w}" height="${l}" rx="${w / 2}"/><circle cx="${x + w / 2}" cy="${y + l - w * .3}" r="${w * .62}"/></g>`; }
+  $('#splat').innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="stripes2" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width=".7" height="1.6" fill="#fff" opacity=".6"/></pattern></defs>
+    ${chunks}<g fill="#e9d3bf">${shade}</g><g fill="var(--cream)">${cream}</g><g fill="var(--cream)">${dr}</g>${top}</svg>`;
+}
+buildSplat();
+
+/* ---------- 꽃가루 ---------- */
+function confetti() {
+  const cv = $('#confetti'), ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const col = ['#ff4f81', '#ffd23f', '#7fd3ff', '#8be07a', '#b48cff', '#ff9a5a'];
+  const ps = Array.from({ length: 170 }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .8, vx: -1 + Math.random() * 2, vy: 2 + Math.random() * 3, r: Math.random() * 6.28, vr: -.2 + Math.random() * .4, w: 6 + Math.random() * 6, c: col[Math.floor(Math.random() * col.length)] }));
+  const t0 = performance.now();
+  (function tick(now) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ps.forEach(p => { p.x += p.vx + Math.sin(p.y / 40); p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); ctx.restore(); });
+    if (now - t0 < 9000) requestAnimationFrame(tick); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  })(t0);
+}
+
+/* ---------- 버튼 ---------- */
+$('#start').addEventListener('click', async () => {
+  initAudio(); if (ac && ac.state === 'suspended') ac.resume();
+  $('#start').hidden = true; $('#meter').hidden = false; $('#hold').hidden = false;
+  say('마이크 켜는 중…', 0, '마이크 허용을 눌러줘');
+  const ok = ac && navigator.mediaDevices ? await startMic() : false;
+  state = 'blow';
+  if (!ok) { say('촛불을 후~ 불어줘', 0, '마이크를 못 켰어. 아래 버튼을 꾹 눌러서 불어줘'); noticeUntil = performance.now() + 3000; }
+});
+const hold = $('#hold');
+const setHold = v => { holding = v; hold.classList.toggle('on', v); };
+hold.addEventListener('pointerdown', e => { e.preventDefault(); if (!ac) initAudio(); setHold(true); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, () => setHold(false)));
+addEventListener('keydown', e => { if (e.code === 'Space' && state !== 'intro') { e.preventDefault(); setHold(true); } });
+addEventListener('keyup', e => { if (e.code === 'Space') setHold(false); });
+$('#again').addEventListener('click', () => location.reload());
+}
+</script>
+</body>
+</html>
